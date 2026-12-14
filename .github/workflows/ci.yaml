@@ -73,17 +73,13 @@ jobs:
     strategy:
       matrix:
           # Python versions common to lowest and latest
-          python-version: ["3.10", "pypy-3.11"]
+          python-version: ["3.11", "pypy-3.11"]
           twisted-version: ["lowest", "latest"]
           experimental: [false]
 
           include:
 
           # Pythons too new for lowest
-          - python-version: "3.11"
-            twisted-version: "latest"
-            experimental: false
-
           - python-version: "3.12"
             twisted-version: "latest"
             experimental: false
@@ -94,14 +90,14 @@ jobs:
 
           - python-version: "3.14"
             twisted-version: "latest"
-            experimental: true
+            experimental: false
 
           - python-version: "pypy-3.11"
             twisted-version: "latest"
             experimental: false
 
           # Experimental trunk build
-          - python-version: "3.10"
+          - python-version: "3.15"
             twisted-version: "trunk"
             experimental: true
 
@@ -128,11 +124,11 @@ jobs:
       shell: python
       run: |
         table = {
-          "3.10": "py310",
           "3.11": "py311",
           "3.12": "py312",
           "3.13": "py313",
           "3.14": "py314",
+          "3.15": "py315",
           "pypy-3.11": "pypy3",
         }
         factor = table["${{ matrix.python-version }}"]
